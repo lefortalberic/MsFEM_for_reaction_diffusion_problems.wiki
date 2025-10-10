@@ -17,7 +17,7 @@ In the multi-group case, the solution functions are vectors, so the finite eleme
 ```c++
 fespace VhVh(Th,[P1,P1]); // fine mesh
 fespace VHVH(TH,[P1,P1]); // coarse mesh
-
+```
 
 2. **Internal data structures**
    - Initializes sparse matrix contributions for assembling stiffness and mass matrices (`Amat1`, `Amat2`, `Bmat11`, etc.).
