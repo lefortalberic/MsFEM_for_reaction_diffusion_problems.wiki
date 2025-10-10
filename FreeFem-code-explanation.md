@@ -51,6 +51,7 @@ The file `[parameters.txt]` is read when `[init.idp]` is included in the MsFEM r
 ### Post-processing and Error Computation
 
 The file `[post.edp]` is used to compute the **reference solution** if it has not been computed yet, and to evaluate **errors** of the MsFEM simulation.
+An example of a results file is given in the file [results_example](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/2EnergyGroups/Results/errors_reaction_diffusion_multigroup_MsFEM_OS_carre_filtre_Coeffs_4.txt)
 
 #### Functionality
 
@@ -79,6 +80,5 @@ The file `[post.edp]` is used to compute the **reference solution** if it has no
      Results/errors_reaction_diffusion_multigroup_<Method>_Coeffs_<NumCoeffDiff>.txt
      ```
    - Stored values include L2, H1, max, relative eigenvalue errors, and global errors.
-An example of such a file is given in the file [results_example](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/2EnergyGroups/Results/errors_reaction_diffusion_multigroup_MsFEM_OS_carre_filtre_Coeffs_4.txt)
 
 ---
