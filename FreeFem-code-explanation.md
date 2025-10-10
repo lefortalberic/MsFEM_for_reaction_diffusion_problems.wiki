@@ -2,8 +2,6 @@
 
 This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finite element spaces, and reads all external parameters necessary for the computation.
 
----
-
 #### Functionality
 
 1. **Loading libraries**
@@ -54,7 +52,6 @@ This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finit
 8. **Timing**
    - `tic` and `toc` are used to measure initialization and setup time.
 
----
 
 #### Key Variables
 
@@ -75,6 +72,7 @@ This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finit
 | `plots, debug, debugprecis` | Flags for visualization and debugging |
 
 ---
+
 ### Definition of the MsFEM parameters
 
 The file `[parameters.txt]` is read when `[init.idp]` is included in the MsFEM routine.
@@ -91,11 +89,11 @@ The file `[parameters.txt]` is read when `[init.idp]` is included in the MsFEM r
 | NumberEigenValue  | Positive integer     | Number of eigenvalues to compute in the simulation                                              |
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
 
+---
+
 ### Post-processing and Error Computation
 
 The file `[post.edp]` is used to compute the **reference solution** if it has not been computed yet, and to evaluate **errors** of the MsFEM simulation.
-
----
 
 #### Functionality
 
@@ -125,4 +123,4 @@ The file `[post.edp]` is used to compute the **reference solution** if it has no
      ```
    - Stored values include L2, H1, max, relative eigenvalue errors, and global errors.
 
-
+---
