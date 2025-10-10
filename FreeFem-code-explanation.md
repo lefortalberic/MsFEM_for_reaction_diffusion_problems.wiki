@@ -49,14 +49,11 @@ The file `[parameters.txt]` is read when `[init.idp]` is included in the MsFEM r
 ---
 ### main MsFEM with Oversampling and Filtering file
 
-The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage.
+The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
 
 #### Functionality
 
-2. **Offline Stage**
-   - Compute the multiscale basis functions and the stiffness/mass matrices.
-
-   **Steps in the offline stage:**
+1. **Steps in the offline stage:**
 
    1. **Construct the oversampling patch**
 
