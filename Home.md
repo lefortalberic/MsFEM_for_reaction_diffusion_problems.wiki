@@ -4,5 +4,5 @@ This wiki provides detailed documentation, examples, and explanations related to
 
 You will find here the pages:
 
-- [[FreeFem code explanation]] that .
-- [[MATLAB code explanation]] that .
+- [[FreeFem code explanation]] that describe the 2D simulations implemented in FreeFEM.
+- [[MATLAB code explanation]] that describe the 1D simulations implemented in MATLAB.
