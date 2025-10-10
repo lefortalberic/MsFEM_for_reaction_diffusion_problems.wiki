@@ -5,4 +5,4 @@ This wiki provides detailed documentation, examples, and explanations related to
 You will find here the pages:
 
 - [[FreeFem code explanation]] that .
-- [[[MATLAB code explanation]] that .
+- [[MATLAB code explanation]] that .
