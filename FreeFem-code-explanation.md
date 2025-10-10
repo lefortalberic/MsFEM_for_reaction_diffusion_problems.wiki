@@ -8,9 +8,16 @@ This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finit
    - Reads parameters from `[parameters.txt]`:
    - Builds **fine mesh** `Th` and coarse mesh `TH`.
    - Defines finite element spaces:
-     - Fine: `Vh` (P1), `VhVh` (vector P1)
-     - Coarse: `VH` (P1), `VHVH` (vector P1)
+     - Fine: `Vh` (P1) (or `VhVh` for the two groups case)
+     - Coarse: `VH` (P1) (or `VHVH` for the two groups case)
    - Prepares truncation functions (`vk`) and stores barycenter coordinates (`xb`, `yb`).
+
+In the multi-group case, the solution functions are vectors, so the finite element spaces are defined as vector-valued spaces:
+
+```c++
+fespace VhVh(Th,[P1,P1]); // fine mesh
+fespace VHVH(TH,[P1,P1]); // coarse mesh
+
 
 2. **Internal data structures**
    - Initializes sparse matrix contributions for assembling stiffness and mass matrices (`Amat1`, `Amat2`, `Bmat11`, etc.).
