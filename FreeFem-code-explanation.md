@@ -6,7 +6,7 @@ This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finit
 
 1. **Domain and mesh setup**
    - Reads parameters from `[parameters.txt]`:
-   - Builds **fine mesh** `Th` and coarse mesh `TH`.
+   - Builds fine mesh `Th` and coarse mesh `TH`.
    - Defines finite element spaces:
      - Fine: `Vh` (P1) (or `VhVh` for the two groups case)
      - Coarse: `VH` (P1) (or `VHVH` for the two groups case)
