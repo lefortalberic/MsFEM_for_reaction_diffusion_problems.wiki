@@ -47,6 +47,50 @@ The file `[parameters.txt]` is read when `[init.idp]` is included in the MsFEM r
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
 
 ---
+### main MsFEM with Oversampling and Filtering file
+
+The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage.
+
+#### Functionality
+
+2. **Offline Stage**
+   - Compute the multiscale basis functions and the stiffness/mass matrices.
+
+   **Steps in the offline stage:**
+
+   1. **Construct the oversampling patch**
+
+   2. **Construct local meshes and finite element spaces**
+
+   3. **Solve the local generalized eigenvalue problem using `EPSSolve`**
+      - Defines local filtered operator `oploc` and mass operator `bloc`.
+      - Solves a **generalized eigenvalue problem** using `EPSSolve` for the first eigenvector (`nev = 1`).
+      - Extracts Lagrange multipliers and normalizes the eigenvector on `K`.
+
+   4. **Construction of multiscale basis functions**
+      - For each vertex of the coarse element:
+        - Solve a local linear system to compute contributions of the **filtered multiscale basis function**.
+        - Multiply by the eigenvector (`Chi * Phi`) and store in `phiEps` for later reconstruction.
+      - Compute matrix contributions to global stiffness `Amat` and mass `Bmat`.
+
+#### Parameters and Options
+
+| Variable / Flag             | Type / Options                   | Effect |
+|-----------------------------|---------------------------------|--------|
+| `Ntri`                      | integer                         | Number of coarse triangles |
+| `osCoef`                    | real                            | Oversampling scaling factor |
+| `PriseEnCompteBord`         | boolean                         | Ensure patches lie inside domain boundaries |
+| `CentrePatchCarre`          | boolean                         | Center oversampling patch on coarse element |
+| `recombinebool`             | boolean                         | Whether to recombine coarse elements for storage |
+| `plots`                     | boolean                         | Enable intermediate plots for debugging |
+| `debug`                     | boolean                         | Additional debugging plots and messages |
+| `ssparamsfiltre`            | PETSc/SLEPc solver parameters   | Used for the local eigenvalue problem |
+| `eps`                       | real                            | Microscopic parameter in PDE coefficients |
+| `VH`, `VK`, `VC`            | finite element spaces           | Coarse and patch spaces (P1) |
+| `phiEps`                    | array of VK                     | Stores offline multiscale basis functions |
+| `Amat`, `Bmat`              | arrays                           | Global stiffness and mass matrices assembled from local contributions |
+
+---
 
 ### Post-processing and Error Computation
 
