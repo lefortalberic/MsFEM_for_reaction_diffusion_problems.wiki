@@ -45,6 +45,7 @@ The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM r
 | NumCoeffDiff      | Positive integer     | Number of chosen coefficients used to define the diffusion and reaction coefficients of the PDE |
 | NumberEigenValue  | Positive integer     | Number of eigenvalues to compute in the simulation                                              |
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
+
 The file `[Coefficients.edp]` is read when `[init.edp]` is included in the MsFEM routine, and contains the definitions of all the different coefficients.
 ---
 ### main MsFEM with Oversampling and Filtering file
