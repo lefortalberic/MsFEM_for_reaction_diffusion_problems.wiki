@@ -162,13 +162,6 @@ It assembles the **global multiscale system**, solves the coarse **generalized e
    - Solves the global generalized eigenvalue problem using `EPSSolve`:
      ```c++
      int kmsfem = EPSSolve(Amsfemtemp, Bmsfemtemp, vectors=ListeVecteurpropremsfem, values=Listelambdamsfem, sparams=ssparams);
-     kmsfem = min(kmsfem, NumberEigenValue);
-     ```
-   - Extracts the dominant eigenvalue and corresponding eigenvector:
-     ```c++
-     real lambdaH = Listelambdamsfem[NumberEigenValue-1];
-     VH Vecteurpropremsfem;
-     Vecteurpropremsfem[] = ListeVecteurpropremsfem[NumberEigenValue-1][];
      ```
 
 3. **Reconstruction of the MsFEM Solution on the Fine Scale**
