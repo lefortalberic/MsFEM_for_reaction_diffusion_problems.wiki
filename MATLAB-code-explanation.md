@@ -9,6 +9,8 @@ and of the code is available at:
 
 which computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **two energy group**.
 
+This code can solve both the stationnary and the time-dependent problems.
+
 ---
 
 ### Main Eigenproblem MsFEM File
