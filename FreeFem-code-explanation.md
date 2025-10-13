@@ -64,7 +64,7 @@ The file [Coefficients.edp](https://github.com/lefortalberic/MsFEM/blob/main/Fre
 ---
 ### MsFEM: The offline stage 
 
-The file [MsFEM_OS_carre_filtre.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/MsFEM_OS_carre_filtre.edp) implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
+The file [[MsFEM_OS_carre_filtre.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/MsFEM_OS_carre_filtre.edp)](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_MsFEM_OS_square_filtre.edp) implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
 
 #### Steps in the offline stage:
 
