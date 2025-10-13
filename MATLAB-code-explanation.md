@@ -56,6 +56,23 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
      ```
    - Extract the **smallest eigenvalue** and the corresponding eigenvector `Vecteur_propre_H`.
 
+7. **Error Computation**
+   - Compute the **H1 error** between the approximate MsFEM solution and the fine reference solution. The calculation must be performed on each element of the coarse mesh, as the functions are not necessarily continuous between each element.
+     ```matlab
+     Erreur_H1 = 0;
+     for i = 2:(Nbpt_H-2)
+         Vecteur_propre_ref_local = Vecteur_propre_ref((i-1)*(Nbpt_h-1)+1:(i-1)*(Nbpt_h-1)+Nbpt_h);
+         solution_intervalle_i = zeros(Nbpt_h,1);
+         for j = 1:Nbpt_h
+             solution_intervalle_i(j) = Vecteur_propre_H(i)*Khi_global(j,i-1,2) + Vecteur_propre_H(i+1)*Khi_global(j,i,1);
+         end
+         Norme_H1_vect_propre_ref = Norme_H1_vect_propre_ref + (Vecteur_propre_ref_local'*KK_ref_A_constant*Vecteur_propre_ref_local);
+         Erreur_H1_locale = ((solution_intervalle_i - Vecteur_propre_ref_local)' * KK_ref_A_constant * (solution_intervalle_i - Vecteur_propre_ref_local));
+         Erreur_H1 = Erreur_H1 + Erreur_H1_locale;
+     end
+     ```
+   - `Erreur_H1` provides the **global H1 error** over the coarse mesh.
+
 ---
 
 ### Finite Element Matrices
