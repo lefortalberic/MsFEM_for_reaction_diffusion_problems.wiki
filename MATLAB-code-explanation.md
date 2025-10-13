@@ -18,12 +18,12 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
 #### Functionality
 
 1. **Parameters**
-   - `epsilon = 0.001*sqrt(2)`: Small-scale parameter in the diffusion coefficient.
-   - `Nbpt_H = 101`: Number of points in the coarse mesh.
-   - `Nbpt_ref = 100001`: Number of points in the fine reference mesh.
-   - `num_idee = 8`: Index for selecting the type of multiscale basis function (see `Khi_i()` for details).
-   - `affichage_erreurs = 1`: Flag to display errors (0 = no display, 1 = display).
-   - `trace_solution_Tf = 1`: Flag to plot exact and approximate solutions (0 = no plot, 1 = plot).
+   - `epsilon`: Small-scale parameter in the diffusion coefficient.
+   - `Nbpt_H`: Number of points in the coarse mesh.
+   - `Nbpt_ref`: Number of points in the fine reference mesh.
+   - `num_idee`: Index for selecting the type of multiscale basis function (see `Khi_i()` for details).
+   - `affichage_erreurs`: Flag to display errors (0 = no display, 1 = display).
+   - `trace_solution_Tf`: Flag to plot exact and approximate solutions (0 = no plot, 1 = plot).
 
 2. **Mesh Generation**
    - Fine mesh (`XX_ref`) of step `h_ref = 1/(Nbpt_ref -1)`.
@@ -38,11 +38,11 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
 
 4. **MsFEM Basis Functions**
    - Compute **local multiscale basis functions** `Khi_i` for each coarse element `l = 1..Nbpt_H-2`.
-   - Store left and right contributions in `Khi_global(:,:,1)` and `Khi_global(:,:,2)`.
+   - Store contributions in `Khi_global`.
 
 5. **Finite Element Matrices**
    - Mass matrix: `MM = matM(Khi_global,Nbpt_H,Nbpt_h)`.
-   - Weighted mass matrix for reaction term: `MM_sigma = matM_sigma(Khi_global,Nbpt_H,Nbpt_h,epsilon)`.
+   - Mass matrix for reaction term: `MM_sigma = matM_sigma(Khi_global,Nbpt_H,Nbpt_h,epsilon)`.
    - Stiffness matrix: `KK = matK(Khi_global,Nbpt_H,Nbpt_h,epsilon)`.
    - Global matrix: `AA = MM_sigma + KK*(epsilon^2)` with Dirichlet boundary conditions:
      ```matlab
@@ -54,15 +54,7 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
      ```matlab
      [EV,DV] = eigs(AA,MM,1,'smallestabs');
      ```
-   - Extract **smallest eigenvalue** and corresponding eigenvector `Vecteur_propre_H`.
-   - Ensure the eigenvector is **positive at the center** and **rescaled to L² norm = 1**:
-     ```matlab
-     if (Vecteur_propre_H(fix(Nbpt_H/2))<0)
-         Vecteur_propre_H = -Vecteur_propre_H;
-     end
-     Norme_L2 = sqrt(Vecteur_propre_H'*MM*Vecteur_propre_H);
-     Vecteur_propre_H = Vecteur_propre_H/Norme_L2;
-     ```
+   - Extract the **smallest eigenvalue** and the corresponding eigenvector `Vecteur_propre_H`.
 
 ---
 
