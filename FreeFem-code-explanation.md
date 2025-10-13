@@ -187,15 +187,6 @@ It assembles the **global multiscale system**, solves the coarse **generalized e
      }
      ```
 
-#### Summary
-
-| Step | Description |
-|------|--------------|
-| 1 | Assemble global matrices and apply boundary conditions |
-| 2 | Solve the global generalized eigenvalue problem |
-| 3 | Reconstruct the MsFEM fine-scale eigenfunction |
-| 4 | Produce `lambdaH` (multiscale eigenvalue) and `VecteurpropreHProjetee` (fine-scale MsFEM solution) |
-
 ---
 
 ### Post-processing and Error Computation
