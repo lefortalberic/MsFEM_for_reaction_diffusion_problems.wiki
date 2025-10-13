@@ -123,8 +123,8 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
         - Multiply by the eigenvector (computed on the patch with the filter) and store in `phiEps` for later reconstruction.
       - Compute matrix contributions to global stiffness `Amat` and mass `Bmat`.
 
-	    Amat[nnz] = int2d(K)(sigmaeps*phi[i]*phi[j]) + int2d(K)(eps^2*a(Aeps, phi[i], phi[j])); 
-            Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
+     Amat[nnz] = int2d(K)(sigmaeps*phi[i]*phi[j]) + int2d(K)(eps^2*a(Aeps, phi[i], phi[j])); 
+     Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
 
 #### Parameters and Options
 
