@@ -1,11 +1,11 @@
 ### MsFEM 1-Energy Group MATLAB1D Code Explanation
 
 This wiki page provides an explanation of the code available at:  
-[https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/1EnergyGroup](https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/1EnergyGroup)
+[MATLAB1D/1EnergyGroup](https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/1EnergyGroup)
 
 which computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **single energy group**,
 and of the code is available at:  
-[https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/2EnergyGroups](https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/2EnergyGroups)
+[MATLAB1D/2EnergyGroups](https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/2EnergyGroups)
 
 which computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **two energy group**.
 
