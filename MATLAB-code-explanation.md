@@ -11,23 +11,18 @@ which computes the **solution of a reaction-diffusion problem using the MsFEM ap
 
 ---
 
-### 1D Matlab Finite Element Matrices
-
-The following table summarizes the Matlab functions used to compute **1D finite element matrices** (stiffness and mass) for various settings in the 1D MsFEM framework.
+### 1D Matlab Finite Element Matrices — English Descriptions
 
 | File Name            | Description |
 |----------------------|-------------|
-| `matK.m`             | General function to compute the **stiffness matrix** for a given 1D mesh and diffusion coefficient. |
-| `matK_H_P1.m`        | Computes the **coarse-scale stiffness matrix** using P1 elements. |
-| `matK_homo.m`        | Computes the **stiffness matrix for a homogeneous coefficient**. |
-| `matK_per.m`         | Computes the stiffness matrix for a **periodic coefficient**. |
-| `matK_per_Psi.m`     | Computes the stiffness matrix using the **spectral eigenfunction Ψ** for periodic coefficients. |
-| `matK_ref.m`         | Computes the **reference stiffness matrix** on a fine mesh. |
-| `matK_unitaire.m`    | Computes the stiffness matrix assuming a **unitary coefficient** (for testing). |
-| `matM.m`             | General function to compute the **mass matrix** for a given 1D mesh. |
-| `matM_per.m`         | Computes the mass matrix for a **periodic coefficient**. |
-| `matM_ref.m`         | Computes the **reference mass matrix** on a fine mesh. |
-| `matM_sigma.m`       | Computes the **mass matrix weighted by a spatially varying sigma coefficient**. |
-| `matM_sigma_H_P1.m`  | Computes the weighted mass matrix on the **coarse mesh with P1 elements**. |
-| `matM_sigma_per.m`   | Computes the weighted mass matrix for a **periodic sigma coefficient**. |
-| `matM_sigma_ref.m`   | Computes the weighted mass matrix on a **fine reference mesh**. |
+| `matK.m`             | Function that takes as input the set of MsFEM basis functions and returns the associated **stiffness matrix**. |
+| `matK_homo.m`        | Computes the **stiffness matrix for a constant diffusion coefficient**. Useful, for example, to compute H1 errors by setting A = 1. |
+| `matK_per.m`         | Computes the **stiffness matrix for periodic boundary conditions**. |
+| `matK_per_Psi.m`     | Computes the stiffness matrix for periodic boundary conditions, but for the diffusion coefficient **A^ε Ψ²**. |
+| `matK_ref.m`         | Computes the **reference stiffness matrix** with P1 elements on the fine mesh. |
+| `matM.m`             | Function that takes as input the set of MsFEM basis functions and returns the associated **mass matrix**. |
+| `matM_per.m`         | Computes the **mass matrix for periodic boundary conditions**. |
+| `matM_ref.m`         | Computes the **reference mass matrix** with P1 elements on the fine mesh. |
+| `matM_sigma.m`       | Function that takes as input the set of MsFEM basis functions and returns the **mass matrix associated with the reaction term**. |
+| `matM_sigma_per.m`   | Computes the **mass matrix associated with the reaction term** for periodic boundary conditions. |
+| `matM_sigma_ref.m`   | Computes the **weighted mass matrix** with P1 elements on the fine mesh. |
