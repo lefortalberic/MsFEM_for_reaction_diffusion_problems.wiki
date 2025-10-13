@@ -5,6 +5,9 @@ This wiki page provides an explanation of the code available at:
 
 The code computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **single energy group**.
 
+For the **two energy groups case**, the code is available at:  
+[https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/2EnergyGroups](https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/2EnergyGroups)
+
 ---
 
 ### Initialization and Parameter Setup
