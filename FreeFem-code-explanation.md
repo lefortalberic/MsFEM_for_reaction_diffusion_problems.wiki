@@ -49,7 +49,7 @@ The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM r
 The file `[Coefficients.edp]` is read when `[init.edp]` is included in the MsFEM routine, and contains the definitions of all the different coefficients.
 
 ---
-### MsFEM: The offline phase 
+### MsFEM: The offline stage 
 
 The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
 
@@ -127,10 +127,10 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
      Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
 
 ---
-### Online Stage — Global System Assembly and Fine-Scale Reconstruction
+### MsFEM: The online stage 
 
 This section of `[online_MsFEM.edp]` performs the **online stage** of the MsFEM procedure.  
-It assembles the **global multiscale system**, solves the **generalized eigenvalue problem**, and reconstructs the **fine-scale multiscale solution** using the precomputed basis functions from the offline stage.
+It assembles the **global multiscale system**, solves the coarse **generalized eigenvalue problem**, and reconstructs the **fine-scale multiscale solution** using the precomputed basis functions from the offline stage.
 
 #### Functionality
 
