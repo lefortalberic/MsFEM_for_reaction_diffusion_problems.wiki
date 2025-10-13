@@ -3,16 +3,17 @@
 This wiki page provides an explanation of the code available at:  
 [https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/1EnergyGroup](https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/1EnergyGroup)
 
-The code computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **single energy group**.
-
-For the **two energy groups case**, the code is available at:  
+which computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **single energy group**,
+and of the code is available at:  
 [https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/2EnergyGroups](https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/2EnergyGroups)
+
+which computes the **solution of a reaction-diffusion problem using the MsFEM approach** in the case of a **two energy group**.
 
 ---
 
 ### Initialization and Parameter Setup
 
-This file `[init.edp]` initializes the MsFEM simulation, sets up the mesh, finite element spaces, and reads all external parameters necessary for the computation.
+This file [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/init.edp) initializes the MsFEM simulation, sets up the mesh, finite element spaces, and reads all external parameters necessary for the computation.
 
 #### Functionality
 
