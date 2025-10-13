@@ -47,6 +47,7 @@ The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM r
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
 
 The file `[Coefficients.edp]` is read when `[init.edp]` is included in the MsFEM routine, and contains the definitions of all the different coefficients.
+
 ---
 ### main MsFEM with Oversampling and Filtering file
 
