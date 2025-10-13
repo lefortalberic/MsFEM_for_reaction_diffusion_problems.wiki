@@ -20,7 +20,7 @@ which computes the **solution of a reaction-diffusion problem using the MsFEM ap
 | `matM_sigma.m`       | Computes the **mass matrix associated with the reaction term** using a given set of MsFEM basis functions. |
 | `matK_homo.m`        | Computes the **stiffness matrix for a constant diffusion coefficient** (useful for H1 error calculations with A = 1). |
 | `matK_per.m`         | Computes the **stiffness matrix for periodic boundary conditions**. |
-| `matK_per_Psi.m`     | Computes the **stiffness matrix for periodic boundary conditions with diffusion coefficient (A^ε Ψ^ε)²**. |
+| `matK_per_Psi.m`     | Computes the **stiffness matrix for periodic boundary conditions with diffusion coefficient A^ε (Ψ^ε)²**. |
 | `matM_per.m`         | Computes the **mass matrix for periodic boundary conditions**. |
 | `matM_sigma_per.m`   | Computes the **mass matrix for the reaction term under periodic boundary conditions**. |
 | `matK_ref.m`         | Computes the **reference stiffness matrix** with P1 elements on the fine mesh. |
