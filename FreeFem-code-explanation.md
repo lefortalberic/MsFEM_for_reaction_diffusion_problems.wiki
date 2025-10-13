@@ -245,7 +245,7 @@ These files serve as **auxiliary computations** or **comparison references** for
 | File Name | Description |
 |------------|--------------|
 | [Psi_triche.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/Psi_triche.edp) | Computation of the **spectral eigenfunction** Ψ, required for the preliminary approach. |
-| [main_react_diff_triche.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_triche.edp) | Performs the same operations as `main_react_diff_MsFEM_OS_square_filtre.edp`, but for the **preliminary approach**. Used for comparison purposes. |
+| [main_react_diff_triche.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_triche.edp) | Performs the same operations as [MsFEM_OS_carre_filtre.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_MsFEM_OS_square_filtre.edp), but for the **preliminary approach**. Used for comparison purposes. |
 | [main_react_diff_P1.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_P1.edp) | Computes the solution using a **standard P1 finite element method** on the coarse mesh. Used for comparison purposes. |
 | [tools.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/tools.edp) | Contains **helper functions**, including the **spatial recombination function** and other utilities required by the MsFEM routines. |
 
