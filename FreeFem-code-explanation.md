@@ -223,3 +223,17 @@ An example of a results file can be found in the file [results_example](https://
    - Stored values include L2, H1, max, relative eigenvalue errors, and global errors.
 
 ---
+
+### Other Related Files
+
+Below is a list of additional scripts used in conjunction with the MsFEM framework.  
+These files serve as **auxiliary computations** or **comparison references** for the multiscale simulations.
+
+| File Name | Description |
+|------------|--------------|
+| `Psi_triche.edp` | Computation of the **spectral eigenfunction** Ψ, required for the preliminary approach. |
+| `main_react_diff_triche.edp` | Performs the same operations as `main_react_diff_MsFEM_OS_square_filtre.edp`, but for the **preliminary approach**. Used for comparison purposes. |
+| `main_react_diff_P1.edp` | Computes the solution using a **standard P1 finite element method** on the coarse mesh. Used for comparison purposes. |
+| `tools.edp` | Contains **helper functions**, including the **spatial recombination function** and other utilities required by the MsFEM routines. |
+
+---
