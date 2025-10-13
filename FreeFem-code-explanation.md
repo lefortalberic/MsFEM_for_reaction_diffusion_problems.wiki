@@ -49,7 +49,7 @@ The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM r
 The file `[Coefficients.edp]` is read when `[init.edp]` is included in the MsFEM routine, and contains the definitions of all the different coefficients.
 
 ---
-### main MsFEM with Oversampling and Filtering file
+### MsFEM: The offline phase 
 
 The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
 
