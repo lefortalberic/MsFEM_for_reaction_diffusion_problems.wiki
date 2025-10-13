@@ -126,23 +126,6 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
      Amat[nnz] = int2d(K)(sigmaeps*phi[i]*phi[j]) + int2d(K)(eps^2*a(Aeps, phi[i], phi[j])); 
      Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
 
-#### Parameters and Options
-
-| Variable / Flag             | Type / Options                   | Effect |
-|-----------------------------|---------------------------------|--------|
-| `Ntri`                      | integer                         | Number of coarse triangles |
-| `osCoef`                    | real                            | Oversampling scaling factor |
-| `PriseEnCompteBord`         | boolean                         | Ensure patches lie inside domain boundaries |
-| `CentrePatchCarre`          | boolean                         | Center oversampling patch on coarse element |
-| `recombinebool`             | boolean                         | Whether to recombine coarse elements for storage |
-| `plots`                     | boolean                         | Enable intermediate plots for debugging |
-| `debug`                     | boolean                         | Additional debugging plots and messages |
-| `ssparamsfiltre`            | PETSc/SLEPc solver parameters   | Used for the local eigenvalue problem |
-| `eps`                       | real                            | Microscopic parameter in PDE coefficients |
-| `VH`, `VK`, `VC`            | finite element spaces           | Coarse and patch spaces (P1) |
-| `phiEps`                    | array of VK                     | Stores offline multiscale basis functions |
-| `Amat`, `Bmat`              | arrays                           | Global stiffness and mass matrices assembled from local contributions |
-
 ---
 
 ### Post-processing and Error Computation
