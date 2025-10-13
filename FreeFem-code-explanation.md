@@ -119,9 +119,12 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
 
    4. **Construction of multiscale basis functions**
       - For each vertex of the coarse element:
-        - Solve a local linear system to compute contributions of the **filtered multiscale basis function**.
-        - Multiply by the eigenvector (`Chi * Phi`) and store in `phiEps` for later reconstruction.
+        - Solve a local linear system to compute contributions of the **multiscale basis function**.
+        - Multiply by the eigenvector (computed on the patch with the filter) and store in `phiEps` for later reconstruction.
       - Compute matrix contributions to global stiffness `Amat` and mass `Bmat`.
+
+	    Amat[nnz] = int2d(K)(sigmaeps*phi[i]*phi[j]) + int2d(K)(eps^2*a(Aeps, phi[i], phi[j])); 
+            Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
 
 #### Parameters and Options
 
