@@ -13,12 +13,12 @@ which computes the **solution of a reaction-diffusion problem using the MsFEM ap
 
 ### Initialization and Parameter Setup
 
-This file [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/init.edp) initializes the MsFEM simulation, sets up the mesh, finite element spaces, and reads all external parameters necessary for the computation.
+The file [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/init.edp) initializes the MsFEM simulation, sets up the mesh, finite element spaces, and reads all external parameters necessary for the computation.
 
 #### Functionality
 
 1. **Domain and mesh setup**
-   - Reads parameters from `[parameters.txt]`:
+   - Reads parameters from [parameters.txt](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/parameters.txt):
    - Builds fine mesh `Th` and coarse mesh `TH`.
    - Defines finite element spaces:
      - Fine: `Vh` (P1) (or `VhVh` for the two groups case)
@@ -45,7 +45,7 @@ fespace VHVH(TH,[P1,P1]); // coarse mesh
 
 ### Definition of the MsFEM parameters
 
-The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM routine.
+The file [parameters.txt](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/parameters.txt) is read when [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/init.edp) is included in the MsFEM routine.
 
 #### [parameters.txt]
 
@@ -59,12 +59,12 @@ The file `[parameters.txt]` is read when `[init.edp]` is included in the MsFEM r
 | NumberEigenValue  | Positive integer     | Number of eigenvalues to compute in the simulation                                              |
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
 
-The file `[Coefficients.edp]` is read when `[init.edp]` is included in the MsFEM routine, and contains the definitions of all the different coefficients.
+The file [Coefficients.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/Coefficients.edp) is read when [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/init.edp) is included in the MsFEM routine, and contains the definitions of all the different coefficients.
 
 ---
 ### MsFEM: The offline stage 
 
-The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
+The file [MsFEM_OS_carre_filtre.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/MsFEM_OS_carre_filtre.edp) implements the **MsFEM (Multiscale Finite Element Method) with oversampling** and a filtering procedure for multiscale basis functions. It performs the **offline** stage by computing the multiscale basis functions and the stiffness/mass matrices.
 
 #### Steps in the offline stage:
 
@@ -142,7 +142,7 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
 ---
 ### MsFEM: The online stage 
 
-This section of `[online_MsFEM.edp]` performs the **online stage** of the MsFEM procedure.  
+This section of [online_MsFEM.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/online_MsFEM.edp) performs the **online stage** of the MsFEM procedure.  
 It assembles the **global multiscale system**, solves the coarse **generalized eigenvalue problem**, and reconstructs the **fine-scale multiscale solution** using the precomputed basis functions from the offline stage.
 
 #### Functionality
@@ -204,7 +204,7 @@ It assembles the **global multiscale system**, solves the coarse **generalized e
 
 ### Post-processing and Error Computation
 
-The file `[post.edp]` is used to compute the **reference solution** if it has not been computed yet, and to evaluate **errors** of the MsFEM simulation.
+The file [post.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/post.edp) is used to compute the **reference solution** if it has not been computed yet, and to evaluate **errors** of the MsFEM simulation.
 An example of a results file can be found in the file [results_example](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/2EnergyGroups/Results/errors_reaction_diffusion_multigroup_MsFEM_OS_carre_filtre_Coeffs_4.txt).
 
 #### Functionality
@@ -244,9 +244,9 @@ These files serve as **auxiliary computations** or **comparison references** for
 
 | File Name | Description |
 |------------|--------------|
-| `Psi_triche.edp` | Computation of the **spectral eigenfunction** Ψ, required for the preliminary approach. |
-| `main_react_diff_triche.edp` | Performs the same operations as `main_react_diff_MsFEM_OS_square_filtre.edp`, but for the **preliminary approach**. Used for comparison purposes. |
-| `main_react_diff_P1.edp` | Computes the solution using a **standard P1 finite element method** on the coarse mesh. Used for comparison purposes. |
-| `tools.edp` | Contains **helper functions**, including the **spatial recombination function** and other utilities required by the MsFEM routines. |
+| [Psi_triche.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/Psi_triche.edp) | Computation of the **spectral eigenfunction** Ψ, required for the preliminary approach. |
+| [main_react_diff_triche.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_triche.edp) | Performs the same operations as `main_react_diff_MsFEM_OS_square_filtre.edp`, but for the **preliminary approach**. Used for comparison purposes. |
+| [main_react_diff_P1.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/main_react_diff_P1.edp) | Computes the solution using a **standard P1 finite element method** on the coarse mesh. Used for comparison purposes. |
+| [tools.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/tools.edp) | Contains **helper functions**, including the **spatial recombination function** and other utilities required by the MsFEM routines. |
 
 ---
