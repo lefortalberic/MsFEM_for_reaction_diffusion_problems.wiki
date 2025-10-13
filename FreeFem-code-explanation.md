@@ -56,6 +56,9 @@ The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite
 #### Steps in the offline stage:
 
    1. **Construct the oversampling patch**
+     ```
+     Results/errors_reaction_diffusion_multigroup_<Method>_Coeffs_<NumCoeffDiff>.txt
+     ```
 
    2. **Construct local meshes and finite element spaces**
 
