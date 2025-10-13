@@ -58,7 +58,74 @@ The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite
    1. **Construct the oversampling patch**
 
      
-     Results/errors_reaction_diffusion_multigroup_<Method>_Coeffs_<NumCoeffDiff>.txt
+     for (int k=0; k<Ntri; k++) { //Ntri = nombre de triangles du maillage grossier
+
+    vk[][k]=1;
+    // Defining the vertices of the ideal oversampling patch (possibly lying partially outside the global domain)
+    real[int,int] Kx(3,2); //save coordinates of the vertices belonging to K
+    for(int kk=0; kk<3; kk++) {
+        Kx(kk,0) = TH[k][kk].x;
+        Kx(kk,1) = TH[k][kk].y;
+    }
+    real[int,int] Sx(3,2); //compute coordinates for the ideal oversampling patch by homothety
+    for(int kk=0; kk<3; kk++) {
+        Sx(kk,0) = (osCoef)*(Kx(kk,0) - xb[][k]) + xb[][k];
+        Sx(kk,1) = (osCoef)*(Kx(kk,1) - yb[][k]) + yb[][k];
+    }
+
+    // Construction of a patch-container C around S that is (much) smaller than Omega
+    int NxC = Nx/nx;
+    int NyC = Ny/ny;
+
+    real xCL = (floor(Sx(:,0).min/hx)-1)*hx; //we take a small margin around the vertices of S as computed above
+
+    real xCR = (ceil(Sx(:,0).max/hx)+1)*hx;
+
+    real yCL = (floor(Sx(:,1).min/hy)-1)*hy;
+
+    real yCR = (ceil(Sx(:,1).max/hy)+1)*hy;
+
+    if (PriseEnCompteBord){
+
+        xCL = max(0.,xCL); //ensure that the patch-container is a subset of the global domain
+        xCR = min(Lx, xCR);
+        yCL = max(0., yCL);
+        yCR = min(Ly, yCR);
+
+            if (CentrePatchCarre){
+
+                real osCoefCentre ;
+                real DX = max(abs(Kx(0,0) - xb[][k]),abs(Kx(1,0) - xb[][k]), abs(Kx(2,0) - xb[][k])) ;
+                real DY = max(abs(Kx(0,1) - yb[][k]),abs(Kx(1,1) - yb[][k]), abs(Kx(2,1) - yb[][k])) ;
+                real OS1 = (xb[][k] - xCL)/abs(Kx(0,0) - xb[][k]);
+                osCoefCentre = min(OS1, osCoef);
+                real OS2 = (xCR - xb[][k])/abs(Kx(1,0) - xb[][k]) ;
+                osCoefCentre = min(OS2, osCoefCentre);
+                real OS3 = (yb[][k] - yCL)/abs(Kx(0,1) - yb[][k]) ;
+                osCoefCentre = min(OS3, osCoefCentre);
+                real OS4 = (yCR - yb[][k])/abs(Kx(2,1) - yb[][k]) ;
+                osCoefCentre = min(OS4, osCoefCentre);
+
+                for(int kk=0; kk<3; kk++) {
+                    Sx(kk,0) = (osCoefCentre)*(Kx(kk,0) - xb[][k]) + xb[][k];
+                    Sx(kk,1) = (osCoefCentre)*(Kx(kk,1) - yb[][k]) + yb[][k];
+            }
+                // Construction of a patch-container C around S that is (much) smaller than Omega
+                xCL = (floor(Sx(:,0).min/hx)-1)*hx; //we take a small margin around the vertices of S as computed above
+
+                xCR = (ceil(Sx(:,0).max/hx)+1)*hx;
+
+                yCL = (floor(Sx(:,1).min/hy)-1)*hy;
+
+                yCR = (ceil(Sx(:,1).max/hy)+1)*hy;
+
+                xCL = max(0.,xCL); //ensure that the patch-container is a subset of the global domain
+                xCR = min(Lx, xCR);
+                yCL = max(0., yCL);
+                yCR = min(Ly, yCR);
+
+            }
+    }
      
 
    2. **Construct local meshes and finite element spaces**
