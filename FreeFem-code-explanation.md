@@ -18,7 +18,7 @@ The file [init.edp](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1
 #### Functionality
 
 1. **Domain and mesh setup**
-   - Reads parameters from [parameters.txt](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/parameters.txt):
+   - Reads parameters from [parameters.txt](https://github.com/lefortalberic/MsFEM/blob/main/FreeFEM2D/1EnergyGroup/parameters.txt)
    - Builds fine mesh `Th` and coarse mesh `TH`.
    - Defines finite element spaces:
      - Fine: `Vh` (P1) (or `VhVh` for the two groups case)
