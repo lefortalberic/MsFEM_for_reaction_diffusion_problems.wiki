@@ -102,8 +102,20 @@ The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite
 
    3. **Solve the local generalized eigenvalue problem using `EPSSolve`**
       - Defines local filtered operator `oploc` and mass operator `bloc`.
-      - Solves a **generalized eigenvalue problem** using `EPSSolve` for the first eigenvector (`nev = 1`).
+      - Solves a **generalized eigenvalue problem** using `EPSSolve`.
       - Extracts Lagrange multipliers and normalizes the eigenvector on `K`.
+
+    AlocStmp = [ [AlocS , CLXfiltreloclocS1 , CLYfiltreloclocS1] , [CLXfiltreloclocS1' , 0, 0] , [CLYfiltreloclocS1' , 0 ,0] ];
+    BlocStmp = [ [BlocS , Zeros, Zeros ] , [Zeros' , 0, 0 ] , [Zeros' , 0 , 0] ];
+
+    real[int] Listelambdaloc(1); //to store the nev eigenvalue (nev = 1 ici)
+    real[int,int] ListeVecteurproprelocS(AlocStmp.n,1) ; //to store the nev eigenvector
+
+    int kloc = EPSSolve(Aloctemp, Bloctemp, values=Listelambdaloc , array=ListeVecteurproprelocS, sparams= ssparamsfiltre); 
+
+    VecteurproprelocS[](0:VecteurproprelocS.n-1) = ListeVecteurproprelocS(0:VecteurproprelocS.n-1,0);
+
+The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYfiltreloclocS1 matrices.
 
    4. **Construction of multiscale basis functions**
       - For each vertex of the coarse element:
