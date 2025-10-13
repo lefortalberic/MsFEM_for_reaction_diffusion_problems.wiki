@@ -127,6 +127,83 @@ The boundary conditions are taken into account by the CLXfiltreloclocS1 and CLYf
      Bmat[nnz] = int2d(K)(phi[i]*phi[j]);
 
 ---
+### Online Stage — Global System Assembly and Fine-Scale Reconstruction
+
+This section of `[online_MsFEM.edp]` performs the **online stage** of the MsFEM procedure.  
+It assembles the **global multiscale system**, solves the **generalized eigenvalue problem**, and reconstructs the **fine-scale multiscale solution** using the precomputed basis functions from the offline stage.
+
+#### Functionality
+
+1. **Global Matrix Assembly and Boundary Conditions**
+   - Builds the global stiffness and mass matrices:
+     - `Amsfem` from local contributions `Amat`.
+     - `Bmsfem` from local contributions `Bmat`.
+   - Adds boundary conditions to the system through **penalization**:
+     ```c++
+     matrix Amsfem = [Imat(0:nnz-1), Jmat(0:nnz-1), Amat(0:nnz-1)];
+     matrix Bmsfem = [Imat(0:nnz-1), Jmat(0:nnz-1), Bmat(0:nnz-1)];
+
+     varf boundarycondition(u,v) = int1d(TH)(tgv*u*v);
+     matrix Abc = boundarycondition(VH,VH);
+     matrix Aglob = Amsfem + Abc;
+     ```
+
+2. **Eigenvalue Problem Solution**
+   - Defines temporary PETSc matrices for the eigenvalue problem:
+     ```c++
+     Mat Amsfemtemp = Aglob;
+     Mat Bmsfemtemp = Bmsfem;
+     ```
+   - Initializes storage for eigenvalues and eigenvectors:
+     ```c++
+     real[int] Listelambdamsfem(NumberEigenValue); // eigenvalues
+     VH[int] ListeVecteurpropremsfem(NumberEigenValue); // eigenvectors
+     ```
+   - Solves the global generalized eigenvalue problem using `EPSSolve`:
+     ```c++
+     int kmsfem = EPSSolve(Amsfemtemp, Bmsfemtemp, vectors=ListeVecteurpropremsfem, values=Listelambdamsfem, sparams=ssparams);
+     kmsfem = min(kmsfem, NumberEigenValue);
+     ```
+   - Extracts the dominant eigenvalue and corresponding eigenvector:
+     ```c++
+     real lambdaH = Listelambdamsfem[NumberEigenValue-1];
+     VH Vecteurpropremsfem;
+     Vecteurpropremsfem[] = ListeVecteurpropremsfem[NumberEigenValue-1][];
+     ```
+
+3. **Reconstruction of the MsFEM Solution on the Fine Scale**
+   - Reconstructs the fine-scale MsFEM solution using the precomputed local basis functions `phiEps`:
+     ```c++
+     Vh VecteurpropreHProjetee = 0; // multiscale solution
+     for (int k = 0; k < Ntri; k++) {
+         vk[][k] = 1;
+         int[int] n2oFine;
+         mesh Kh = trunc(Th, vk > 0.5, split = 1, new2old = n2oFine);
+         fespace VK(Kh, P1);
+         int[int] loc2globFine = restrict(VK, Vh, n2oFine);
+         
+         real[int] uhloc(VK.ndof);
+         for (int i = 0; i < 3; i++) {
+             int dofi = VH(k, i);
+             int storei = storeIndex(k, i);
+             uhloc += Vecteurpropremsfem[][dofi] * phiEps[storei][];
+         }
+         
+         VecteurpropreHProjetee[](loc2globFine) = uhloc;
+         vk[][k] = 0;
+     }
+     ```
+
+#### Summary
+
+| Step | Description |
+|------|--------------|
+| 1 | Assemble global matrices and apply boundary conditions |
+| 2 | Solve the global generalized eigenvalue problem |
+| 3 | Reconstruct the MsFEM fine-scale eigenfunction |
+| 4 | Produce `lambdaH` (multiscale eigenvalue) and `VecteurpropreHProjetee` (fine-scale MsFEM solution) |
+
+---
 
 ### Post-processing and Error Computation
 
