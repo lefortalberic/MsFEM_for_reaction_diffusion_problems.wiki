@@ -92,6 +92,14 @@ The file `[MsFEM_OS_carre_filtre.edp]` implements the **MsFEM (Multiscale Finite
 
    2. **Construct local meshes and finite element spaces**
 
+    real dxC = xCR - xCL;
+    int dxCn = lrint(dxC/hx); //integer closest to dxC/hx -- ensures that the mesh C defined below is compatible with Th
+    real dyC = yCR - yCL;
+    int dyCn = lrint(dyC/hy);
+
+    mesh C=square(dxCn, dyCn, [xCL + dxC*x, yCL + dyC*y]);
+    fespace VC(C, P1);
+
    3. **Solve the local generalized eigenvalue problem using `EPSSolve`**
       - Defines local filtered operator `oploc` and mass operator `bloc`.
       - Solves a **generalized eigenvalue problem** using `EPSSolve` for the first eigenvector (`nev = 1`).
