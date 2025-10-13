@@ -11,9 +11,9 @@ which computes the **solution of a reaction-diffusion problem using the MsFEM ap
 
 ---
 
-### Eigenproblem MsFEM Solver
+### Main Eigenproblem MsFEM File
 
-This Matlab script computes the **error between an approximate solution obtained with a chosen numerical method (e.g., MsFEM)** and the **reference solution** computed using classical P1 finite elements on a very fine mesh.
+The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/main_diffusive_eigenproblem.m) computes the **error between an approximate solution obtained with a chosen numerical method (e.g., MsFEM)** and the **reference solution** computed using classical P1 finite elements on a very fine mesh.
 
 #### Functionality
 
