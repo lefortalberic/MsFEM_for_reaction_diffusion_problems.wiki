@@ -109,7 +109,6 @@ These are computed depending on the selected multiscale formulation (among 24 po
 The finally chosen idee (the one that gave the good results), is the idea (`num_idee = 23`) using the filter to compute the proxy for the cell eigenfonction.
 
 **Steps of the case: `num_idee = 23`**
-
      1. Compute on the oversampling patch and on a fine mesh the first eigenvector of the **generalized eigenvalue problem** `A_f * v = λ * M_f * v`. The matrices `A_f` and `M_f` are constructed using the filter.
      2. Restricts the eigenfunction to the physical subdomain.
      3. Solves two linear systems (`UU_g`, `UU_d`) to compute the left and right shape functions.
