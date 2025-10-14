@@ -137,6 +137,7 @@ A complete and detailed description of all available approaches can be found at 
 |-------------|-------------|
 | 0 | MsFEM shape function for a purely diffusive problem. |
 | 6 | Classical P1 shape function (for comparison). |
+| 8 | Preliminary MsFEM approach (for comparison). |
 | 10–22 | Eigenvalue-based MsFEM on enlarged domains `[0, 2H]`, `[0, 3H]`, etc., with various boundary conditions (Neumann, Dirichlet, periodic, etc... ). |
 | 23 | MsFEM shape function with filter (including oversampling). |
 
