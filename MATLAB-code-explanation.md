@@ -106,13 +106,26 @@ These are computed depending on the selected multiscale formulation (among 24 po
 
 #### The finally chosen idea
 
-The finally chosen idee (the one that gave the good results), is the idea (`num_idee = 23`) using the filter to compute the proxy for the cell eigenfonction.
+The finally chosen approach — the one that produced the best results — is **`num_idee = 23`**,  
+which uses a **filter** to compute a *proxy for the cell eigenfunction*.
 
-**Steps of the case: `num_idee = 23`**
-     1. Compute on the oversampling patch and on a fine mesh the first eigenvector of the **generalized eigenvalue problem** `A_f * v = λ * M_f * v`. The matrices `A_f` and `M_f` are constructed using the filter.
-     2. Restricts the eigenfunction to the physical subdomain.
-     3. Solves two linear systems (`UU_g`, `UU_d`) to compute the left and right shape functions.
-     4. Multiplies each by the local eigenfunction (`Ψ_ε`) to obtain the final **filtered MsFEM basis functions**.
+#### **Steps of the case `num_idee = 23`**
+
+1. **Compute the filtered local eigenfunction**  
+   On the oversampling patch (with a fine mesh), solve the first eigenvector of the generalized eigenvalue problem:  
+   \[
+   A_f \, v = \lambda \, M_f \, v
+   \]  
+   where \(A_f\) and \(M_f\) are the filtered stiffness and mass matrices.
+
+2. **Restrict the eigenfunction**  
+   Keep only the part of the eigenfunction defined on the physical subdomain (inside the coarse element).
+
+3. **Solve for local shape functions**  
+   Solve two linear systems to obtain the left and right auxiliary functions, denoted \(U_g\) and \(U_d\).
+
+4. **Construct the final MsFEM basis**  
+   Multiply each auxiliary function by the local eigenfunction \(Ψ_\varepsilon\) to obtain the final **filtered MsFEM basis functions**.
 
 #### **Parameter `num_idee` (Summary of Available Approaches)**
 
