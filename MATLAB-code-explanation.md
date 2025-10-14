@@ -92,3 +92,108 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
 | `matK_ref.m`         | Computes the **reference stiffness matrix** with P1 elements on the fine mesh. |
 | `matM_ref.m`         | Computes the **reference mass matrix** with P1 elements on the fine mesh. |
 | `matM_sigma_ref.m`   | Computes the **weighted mass matrix on the fine mesh** for the reaction term. |
+
+---
+
+### Function `Khi_i.m`
+
+This MATLAB function constructs the **multiscale finite element basis functions** (MsFEM) for a given coarse node `noeud_i`, depending on the chosen approach (`num_idee`).  
+It combines the solution of local eigenvalue or diffusion problems with standard P1 finite element shape functions to define the final multiscale basis functions on each coarse element.
+
+---
+
+#### **Purpose**
+`Khi_i` returns two functions — `UU_g` and `UU_d` — which correspond to the **left** and **right** multiscale shape functions associated with the node `noeud_i`.  
+These are computed depending on the selected multiscale formulation (among 24 possible strategies, indexed by `num_idee`).
+
+---
+
+#### **Inputs**
+| Variable | Description |
+|-----------|--------------|
+| `Nbpt_H` | Number of coarse mesh points. |
+| `Nbpt_h` | Number of fine mesh points inside one coarse element. |
+| `epsilon` | Small-scale parameter in the diffusion coefficient. |
+| `noeud_i` | Index of the current coarse node (ranging from `1` to `Nbpt_H - 1`). |
+| `num_idee` | Integer indicating which MsFEM formulation to use (see below). |
+
+---
+
+#### **Outputs**
+| Variable | Description |
+|-----------|--------------|
+| `UU_g` | Vector of size `Nbpt_h × 1` representing the **left** multiscale shape function. |
+| `UU_d` | Vector of size `Nbpt_h × 1` representing the **right** multiscale shape function. |
+
+---
+
+#### **Main Structure**
+
+1. **Mesh Definition**
+   - Constructs fine and coarse meshes over `[0, 1]` with step sizes `h` and `H`.
+   - Initializes arrays for node coordinates and mesh-dependent quantities.
+
+2. **Selection of the Multiscale Idea (`num_idee`)**
+   - Each value of `num_idee` corresponds to a different MsFEM construction strategy.
+   - These include purely diffusive problems, eigenvalue-based formulations, or filtered/oversampled local problems.
+
+3. **Example Case: `num_idee = 23`**
+   - Implements the **filtered eigenvalue-based MsFEM** with periodic boundary conditions and oversampling.
+   - Steps:
+     1. Builds local fine mesh matrices (`MM`, `MM_sigma`, `KK`) using a filter function `Φ`.
+     2. Assembles the **generalized eigenvalue problem** `A_f * v = λ * M_f * v` and extracts the first eigenvector.
+     3. Normalizes and restricts the eigenfunction to the physical subdomain.
+     4. Reconstructs local stiffness and mass matrices using the eigenfunction weights.
+     5. Solves two linear systems (`UU_g`, `UU_d`) to compute the left and right shape functions.
+     6. Rescales functions to ensure continuity and normalization.
+     7. Multiplies each by the local eigenfunction (`Ψ_ε`) to obtain the final **filtered MsFEM basis functions**.
+
+4. **Postprocessing**
+   - Each computed shape function is rescaled for continuity and normalized by its endpoint value.
+   - The functions are finally multiplied by the local eigenvector to encode fine-scale oscillations.
+
+---
+
+#### **Parameter `num_idee` (Summary of Available Approaches)**
+
+| `num_idee` | Description |
+|-------------|-------------|
+| 0 | MsFEM shape function for a purely diffusive problem. |
+| 1 | MsFEM function with diffusion and reaction term. |
+| 2–5 | MsFEM based on eigenvalue problems (with or without filtering, continuous or discontinuous). |
+| 6 | Classical P1 shape function (for comparison). |
+| 7–9 | Diffusive MsFEM using precomputed `Φ_ε` or `Ψ_ε` as diffusion weights. |
+| 10–15 | Eigenvalue-based MsFEM on enlarged domains `[0, 2H]`, `[0, 3H]`, etc., with various boundary conditions. |
+| 16–19 | Diffusive MsFEM using Dirichlet or periodic extensions of `Φ_ε`. |
+| 20 | P1 classical function multiplied by `Ψ(x/ε)`. |
+| 21–23 | Advanced MsFEM with filters and periodic conditions (including oversampling and modified reaction coefficients). |
+
+---
+
+#### **Mathematical Background**
+
+For each coarse node \( i \), `Khi_i` computes the **local MsFEM basis functions** \( \chi_i^\varepsilon \) satisfying:
+\[
+-\nabla \cdot \left( A(x/\varepsilon) \nabla \chi_i^\varepsilon \right) + \sigma(x/\varepsilon)\chi_i^\varepsilon = 0,
+\]
+with appropriate boundary conditions and normalization, depending on the selected approach `num_idee`.  
+The functions are then corrected and filtered by the local eigenfunction \( \Phi_\varepsilon \) or \( \Psi_\varepsilon \).
+
+---
+
+#### **Notes**
+- The file internally calls several helper functions:
+  - `A(x, ε)`: diffusion coefficient.
+  - `Sigma(x, ε)`: reaction coefficient.
+  - `Phi(x)`: filtering function.
+  - `matM_ref`, `matK_unitaire`: reference mass/stiffness matrices.
+- The routine `eigs()` is used to compute the smallest eigenpair of the local eigenproblem.
+- Periodic and oversampling conditions are handled explicitly by augmenting the matrix system with constraint rows.
+
+---
+
+#### **Output Interpretation**
+- `UU_g` and `UU_d` can be directly combined to form the global MsFEM basis function associated with node `i`.
+- These are used later by routines like `matM.m` and `matK.m` to assemble global mass and stiffness matrices.
+
+---
