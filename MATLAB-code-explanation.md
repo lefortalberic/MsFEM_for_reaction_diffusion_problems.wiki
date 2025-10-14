@@ -95,9 +95,9 @@ The Matlab script [main_diffusive_eigenproblem](https://github.com/lefortalberic
 
 ---
 
-### Function `Khi_i.m`
+### multiscale finite element basis functions
 
-This MATLAB function constructs the **multiscale finite element basis functions** (MsFEM) for a given coarse node `noeud_i`, depending on the chosen approach (`num_idee`).  
+The Matlab script [Khi_i.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/Khi_i.m) constructs the **multiscale finite element basis functions** (MsFEM) for a given coarse node `noeud_i`, depending on the chosen approach (`num_idee`).  
 It combines the solution of local eigenvalue or diffusion problems with standard P1 finite element shape functions to define the final multiscale basis functions on each coarse element.
 
 ---
