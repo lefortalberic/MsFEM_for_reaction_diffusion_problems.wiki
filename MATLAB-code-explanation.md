@@ -143,6 +143,21 @@ A complete and detailed description of all available approaches can be found at 
 
 ---
 
+### Solving the time-dependent problem
+
+The file [`main_reaction_diffusion.m`](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/main_reaction_diffusion.m) implements the MsFEM approach for the **reaction–diffusion equation**.
+
+The implicit Euler scheme, with a 'LU' decomposition is used.
+
+[L, U, P] = lu(AA);
+
+for k = 1:N_t
+    y = L\(P*LL_k);
+    UU = U\y;
+end
+
+---
+
 ### Other Related Files
 
 Below is a list of additional MATLAB scripts that are part of the MsFEM framework.  
