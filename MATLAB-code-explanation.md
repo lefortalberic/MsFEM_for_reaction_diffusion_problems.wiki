@@ -125,7 +125,7 @@ which uses a **filter** to compute a *proxy for the cell eigenfunction*.
    Solve two linear systems to obtain the left and right auxiliary functions, denoted \(U_g\) and \(U_d\).
 
 4. **Construct the final MsFEM basis**  
-   Multiply each auxiliary function by the local eigenfunction \(Ψ_\varepsilon\) to obtain the final **filtered MsFEM basis functions**.
+   Multiply each auxiliary function by the local proxy eigenfunction \(Ψ_\varepsilon\) to obtain the final **filtered MsFEM basis functions**.
 
 #### **Parameter `num_idee` (Summary of Available Approaches)**
 
