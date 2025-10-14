@@ -174,44 +174,25 @@ The file [main_reaction_diffusion_methode_spectrale.m](https://github.com/lefort
     end
 ```
 
-2. **Computation of Local MsFEM Basis Functions**
-   - Loop over coarse nodes `l = 1..Nbpt_H-2`:
-     - Call `Khi_i(Nbpt_H,Nbpt_h,epsilon,l,num_idee)` to get left (`fct_forme_gauche`) and right (`fct_forme_droite`) basis functions.
-     - Store them in `Khi_global`.
-   - Assemble the global **mass and stiffness matrices** for the coarse MsFEM problem:
-     ```matlab
-     MM = matM(Khi_global,Nbpt_H,Nbpt_h);
-     MM_sigma = matM_sigma(Khi_global,Nbpt_H,Nbpt_h,epsilon);
-     KK = matK(Khi_global,Nbpt_H,Nbpt_h,epsilon);
-     ```
-   - Construct the generalized eigenvalue problem matrix:  
-     `AA = MM_sigma + KK*(epsilon^2)` with Dirichlet boundary conditions.
+2. **Solve Coarse Generalized Eigenvalue Problem**
+   - Compute the `Nombre_vect_propre` smallest eigenvalues of the stationnary eigenproblem, with the MsFEM approach :
 
-3. **Solve Coarse Generalized Eigenvalue Problem**
-   - Solve for the `Nombre_vect_propre` smallest eigenvalues:  
+```matlab
      `[EV,DV] = eigs(AA,MM,Nombre_vect_propre,'smallestabs')`.
+```
 
-4. **Reconstruction of Fine-Scale Solutions**
-   - Loop over each coarse eigenvector `k`:
-     - Initialize `UU_H_reconstruit_k` on the fine mesh.
-     - Loop over all coarse intervals to add contributions from left/right basis functions weighted by eigenvector coefficients.
-     - Handle the first and last intervals separately.
-     - Normalize the reconstructed vector in L² norm.
-     - Store the normalized fine-scale eigenfunction in `Liste_UU_H_reconstruit_k`.
+3. **Projection of Initial Condition and Time Evolution**
+   - Compute L² scalar products of initial condition `UU_0` with reconstructed eigenfunctions:
 
-5. **Projection of Initial Condition and Time Evolution**
-   - Compute L² scalar products of initial condition `UU_0` with reconstructed eigenfunctions:  
-     `Produit_scalaireL2(k) = sum(UU_0.*Liste_UU_H_reconstruit_k(:,k))*h_ref`.
-   - Compute reference scalar products for comparison with fine reference eigenvectors.
-   - Reconstruct the solution at the final time using **eigenfunction decomposition**:  
-     `UU_H_reconstruit = sum_k Produit_scalaireL2(k) * exp(-DV(k,k)*N_t*delta_t/epsilon^2) * Liste_UU_H_reconstruit_k(:,k)`.
+```matlab
+Produit_scalaireL2(k) = sum(UU_0.*Liste_UU_H_reconstruit_k(:,k))*h_ref;
+```
 
-#### Notes
+   - Reconstruct the solution at the final time using **eigenfunction decomposition**:
 
-- `Khi_global` stores the **left and right MsFEM basis functions** per coarse node.
-- `Liste_UU_H_reconstruit_k` contains the **fine-scale reconstruction** of each coarse eigenvector.
-- Time evolution is computed using **diagonalization of the coarse operator** for efficiency.
-- L² normalization ensures consistent comparison with the reference fine-scale solution.
+```matlab
+UU_H_reconstruit = sum_k Produit_scalaireL2(k) * exp(-DV(k,k)*N_t*delta_t/epsilon^2) * Liste_UU_H_reconstruit_k(:,k)
+```
 
 ---
 
