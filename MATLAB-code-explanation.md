@@ -148,10 +148,10 @@ Below is a list of additional MATLAB scripts that are part of the MsFEM framewor
 
 | File Name | Description |
 |------------|--------------|
-| `A.m` | Defines the **diffusion coefficient** \( A(x, \varepsilon) \). |
-| `Sigma.m` | Defines the **reaction coefficient** \( \Sigma(x, \varepsilon) \). |
-| `Solution_pb_spectral.m` | Solves the **spectral cell problem**. |
-| `Solution_pb_correcteur.m` | Computes the **corrector problem** solution, used to validate homogenized behavior. |
-| `condition_initiale.m` | Defines the **initial condition** for the time-dependent simulations. |
+| [A.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/A.m) | Defines the **diffusion coefficient** \( A(x, \varepsilon) \). |
+| [Sigma.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/Sigma.m) | Defines the **reaction coefficient** \( \Sigma(x, \varepsilon) \). |
+| [Solution_pb_spectral.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/Solution_pb_spectral.m) | Solves the **spectral cell problem**. |
+| [Solution_pb_correcteur.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/Solution_pb_correcteur.m) | Computes the **corrector problem** solution, used to validate homogenized behavior. |
+| [condition_initiale.m](https://github.com/lefortalberic/MsFEM/blob/main/MATLAB1D/1EnergyGroup/condition_initiale.m) | Defines the **initial condition** for the time-dependent simulations. |
 
 ---
