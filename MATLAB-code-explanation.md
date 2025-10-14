@@ -141,3 +141,17 @@ A complete and detailed description of all available approaches can be found at 
 | 23 | MsFEM shape function with filter (including oversampling). |
 
 ---
+
+### Other Related Files
+
+Below is a list of additional MATLAB scripts that are part of the MsFEM framework.  
+
+| File Name | Description |
+|------------|--------------|
+| `A.m` | Defines the **diffusion coefficient** \( A(x, \varepsilon) \). |
+| `Sigma.m` | Defines the **reaction coefficient** \( \Sigma(x, \varepsilon) \). |
+| `Solution_pb_spectral.m` | Solves the **spectral cell problem**. |
+| `Solution_pb_correcteur.m` | Computes the **corrector problem** solution, used to validate homogenized behavior. |
+| `condition_initiale.m` | Defines the **initial condition** for the time-dependent simulations. |
+
+---
