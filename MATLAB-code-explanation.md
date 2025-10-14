@@ -1,4 +1,4 @@
-### MsFEM 1-Energy Group MATLAB1D Code Explanation
+### MsFEM MATLAB1D Code Explanation
 
 This wiki page provides an explanation of the code available at:  
 [MATLAB1D/1EnergyGroup](https://github.com/lefortalberic/MsFEM/tree/main/MATLAB1D/1EnergyGroup)
