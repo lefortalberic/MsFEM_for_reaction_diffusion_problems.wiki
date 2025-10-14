@@ -165,20 +165,20 @@ The file [main_reaction_diffusion_methode_spectrale.m](https://github.com/lefort
 1. **Compute MsFEM basis functions**
 
 ```matlab
-    Khi_global = zeros(Nbpt_h,Nbpt_H-2,2);
-    for l=1:(Nbpt_H-2)
-        [fct_forme_gauche , fct_forme_droite] = Khi_i(Nbpt_H,Nbpt_h,epsilon,l,num_idee);
+Khi_global = zeros(Nbpt_h,Nbpt_H-2,2);
+for l=1:(Nbpt_H-2)
+   [fct_forme_gauche , fct_forme_droite] = Khi_i(Nbpt_H,Nbpt_h,epsilon,l,num_idee);
     
-        Khi_global(:,l,1)= fct_forme_gauche ;
-        Khi_global(:,l,2)= fct_forme_droite ;
-    end
+   Khi_global(:,l,1)= fct_forme_gauche ;
+   Khi_global(:,l,2)= fct_forme_droite ;
+end
 ```
 
 2. **Solve Coarse Generalized Eigenvalue Problem**
    - Compute the `Nombre_vect_propre` smallest eigenvalues of the stationnary eigenproblem, with the MsFEM approach :
 
 ```matlab
-     `[EV,DV] = eigs(AA,MM,Nombre_vect_propre,'smallestabs')`.
+[EV,DV] = eigs(AA,MM,Nombre_vect_propre,'smallestabs');
 ```
 
 3. **Projection of Initial Condition and Time Evolution**
