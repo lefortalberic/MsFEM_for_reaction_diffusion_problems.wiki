@@ -1,4 +1,4 @@
-### MsFEM 1-Energy Group FreeFEM2D Code Explanation
+### MsFEM FreeFEM2D Code Explanation
 
 This wiki page provides an explanation of the code available at:  
 [FreeFEM2D/1EnergyGroup](https://github.com/lefortalberic/MsFEM/tree/main/FreeFEM2D/1EnergyGroup)
