@@ -55,7 +55,7 @@ The file [parameters.txt](https://github.com/lefortalberic/MsFEM/blob/main/FreeF
 | N                 | Positive integer     | Number of triangles on each side of the square domain to build the fine mesh                    |
 | n                 | Positive integer     | Number of triangles on each side of the square domain to build the coarse mesh                  |
 | eps               | Positive real number | Small parameter in the definition of the PDE coefficients                                  |
-| NumCoeffDiff      | Positive integer     | Number of chosen coefficients used to define the diffusion and reaction coefficients of the PDE |
+| NumCoeffDiff      | Positive integer     | Index of chosen coefficients used to define the diffusion and reaction coefficients of the PDE |
 | NumberEigenValue  | Positive integer     | Number of eigenvalues to compute in the simulation                                              |
 | osCoef            | Positive real number | Homothety ratio for MsFEM with oversampling                                                     |
 
